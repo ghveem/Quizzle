@@ -6,13 +6,13 @@ const {extractToken} = require('../middleware/auth');
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
-    message: {message: 'Zu viele Anmeldeversuche. Bitte versuche es später erneut.'}
+    message: {message: 'For mange innloggingsforsøk. Prøv igjen senere.'}
 });
 
 const setupLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 5,
-    message: {message: 'Zu viele Versuche. Bitte versuche es später erneut.'}
+    message: {message: 'For mange forsøk. Prøv igjen senere.'}
 });
 
 const TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
@@ -33,25 +33,25 @@ app.get('/setup-status', (req, res) => {
 
 app.post('/setup', setupLimiter, (req, res) => {
     if (isSetupComplete()) {
-        return res.status(400).json({message: 'Setup wurde bereits abgeschlossen.'});
+        return res.status(400).json({message: 'Oppsett er allerede fullført.'});
     }
 
     const {username, password} = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({message: 'Benutzername und Passwort sind erforderlich.'});
+        return res.status(400).json({message: 'Brukernavn og passord er påkrevd.'});
     }
 
     if (username.length < 3 || username.length > 32) {
-        return res.status(400).json({message: 'Benutzername muss zwischen 3 und 32 Zeichen lang sein.'});
+        return res.status(400).json({message: 'Brukernavn må være mellom 3 og 32 tegn.'});
     }
 
     if (password.length < 6) {
-        return res.status(400).json({message: 'Passwort muss mindestens 6 Zeichen lang sein.'});
+        return res.status(400).json({message: 'Passordet må være minst 6 tegn.'});
     }
 
     if (!/^[a-zA-Z0-9_.-]+$/.test(username)) {
-        return res.status(400).json({message: 'Benutzername darf nur Buchstaben, Zahlen, Punkte, Bindestriche und Unterstriche enthalten.'});
+        return res.status(400).json({message: 'Brukernavn kan kun inneholde bokstaver, tall, punktum, bindestreker og understreker.'});
     }
 
     const result = createUser(username, password, 'admin');
@@ -61,7 +61,7 @@ app.post('/setup', setupLimiter, (req, res) => {
 
     const loginResult = login(username, password);
     if (loginResult.error) {
-        return res.status(500).json({message: 'Setup erfolgreich, aber Anmeldung fehlgeschlagen.'});
+        return res.status(500).json({message: 'Oppsett fullført, men innlogging mislyktes.'});
     }
 
     setTokenCookie(res, loginResult.token);
@@ -72,7 +72,7 @@ app.post('/login', loginLimiter, (req, res) => {
     const {username, password} = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({message: 'Benutzername und Passwort sind erforderlich.'});
+        return res.status(400).json({message: 'Brukernavn og passord er påkrevd.'});
     }
 
     const result = login(username, password);
