@@ -34,8 +34,9 @@ const DIFFICULTIES = [
 ];
 
 const WIKI_LANGUAGES = [
-    {value: "de", label: "Tysk"},
+    {value: "no", label: "Norsk"},
     {value: "en", label: "English"},
+    {value: "de", label: "Tysk"},
     {value: "fr", label: "Français"},
     {value: "es", label: "Español"},
     {value: "it", label: "Italiano"}
@@ -55,7 +56,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
     const [topic, setTopic] = useState("");
     const [url, setUrl] = useState("");
     const [wikiQuery, setWikiQuery] = useState("");
-    const [wikiLang, setWikiLang] = useState("de");
+    const [wikiLang, setWikiLang] = useState("no");
     const [pdfFile, setPdfFile] = useState(null);
     const [extracting, setExtracting] = useState(false);
     const [questionCount, setQuestionCount] = useState("");
@@ -131,7 +132,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                 return null;
             }
             const result = await postRequest("/ai/extract", body);
-            if (!result?.text) throw new Error("Keine Textdaten erhalten.");
+            if (!result?.text) throw new Error("Ingen tekstdata mottatt.");
             return result;
         } catch (e) {
             toast.error(e.message || "Kunne ikke laste kilden.");
@@ -315,7 +316,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                         <input
                                             className="ai-ad-input ai-ad-input-grow"
                                             type="text"
-                                            placeholder="z.B. Albert Einstein"
+                                            placeholder="f.eks. Albert Einstein"
                                             value={wikiQuery}
                                             onChange={(e) => setWikiQuery(e.target.value)}
                                             autoFocus
@@ -350,7 +351,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                 </div>
                                 <div className="ai-ad-option">
                                     <label className="ai-ad-label-sm">
-                                        <FontAwesomeIcon icon={faSignal}/> Schwierigkeit
+                                        <FontAwesomeIcon icon={faSignal}/> Vanskelighetsgrad
                                     </label>
                                     <SelectBox
                                         value={difficulty}
