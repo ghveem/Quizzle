@@ -90,7 +90,7 @@ export const Podium = ({scoreboard, analytics, totalQuestions}) => {
                                 </div>
                                 {stats && (
                                     <div className="podium-accuracy">
-                                        {stats.correctAnswers} von {totalQuestions || stats.totalAnswered} richtig
+                                        {stats.correctAnswers} av {totalQuestions || stats.totalAnswered} riktig
                                     </div>
                                 )}
                             </motion.div>

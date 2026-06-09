@@ -4,7 +4,7 @@ import {faCheck, faX, faCheckCircle, faToggleOn, faKeyboard, faSort, faSliders} 
 import AnswerContent from "@/common/components/AnswerContent";
 import {QUESTION_TYPES} from "@/common/constants/QuestionTypes.js";
 
-const TRUE_FALSE_LABELS = ["Wahr", "Falsch"];
+const TRUE_FALSE_LABELS = ["Sant", "Usant"];
 
 const getAnswerColor = (index) => {
     const colors = ["orange", "blue", "green", "red", "purple", "teal"];
@@ -37,7 +37,7 @@ const MultipleChoiceReview = ({selection, revealAnswers, answerLabels, practiceQ
                 } else if (label) {
                     content = <span className="review-mc-answer-text">{label}</span>;
                 } else {
-                    content = <span className="review-mc-placeholder">Antwort {index + 1}</span>;
+                    content = <span className="review-mc-placeholder">Svar {index + 1}</span>;
                 }
                 return (
                     <div
@@ -104,14 +104,14 @@ const TextReview = ({userSubmittedAnswer, revealAnswers}) => {
     return (
         <div className="review-text-wrapper">
             <div className="review-text-box review-text-your">
-                <span className="review-text-label">Deine Antwort</span>
+                <span className="review-text-label">Ditt svar</span>
                 <span className="review-text-value">
-                    {text ? text : <em>Keine Antwort abgegeben</em>}
+                    {text ? text : <em>Ingen svar gitt</em>}
                 </span>
             </div>
             {correctList.length > 0 && (
                 <div className="review-text-box review-text-correct">
-                    <span className="review-text-label">Richtige Antwort{correctList.length > 1 ? 'en' : ''}</span>
+                    <span className="review-text-label">Riktig svar{correctList.length > 1 ? 'e' : ''}</span>
                     <div className="review-text-correct-list">
                         {correctList.map((value, i) => (
                             <span key={i} className="review-text-pill">{value}</span>
@@ -145,12 +145,12 @@ const SliderReview = ({userSubmittedAnswer, sliderAnswerData}) => {
         <div className="review-slider-wrapper">
             <div className="review-slider-values">
                 <div className="review-slider-value-box review-slider-your">
-                    <span className="review-slider-label">Deine Antwort</span>
+                    <span className="review-slider-label">Ditt svar</span>
                     <span className="review-slider-number">{Number.isFinite(userValue) ? userValue : '-'}</span>
                 </div>
                 {correctValue !== null && (
                     <div className="review-slider-value-box review-slider-target">
-                        <span className="review-slider-label">Richtiger Wert</span>
+                        <span className="review-slider-label">Riktig verdi</span>
                         <span className="review-slider-number">{correctValue}</span>
                     </div>
                 )}
@@ -175,7 +175,7 @@ const SliderReview = ({userSubmittedAnswer, sliderAnswerData}) => {
 
             {distance !== null && distance > 0 && (
                 <div className="review-slider-distance">
-                    Abweichung: <strong>{Number.isInteger(distance) ? distance : distance.toFixed(2)}</strong>
+                    Avvik: <strong>{Number.isInteger(distance) ? distance : distance.toFixed(2)}</strong>
                 </div>
             )}
         </div>
@@ -195,7 +195,7 @@ const SequenceReview = ({userSubmittedAnswer, revealAnswers, practiceQuestion}) 
 
     if (order.length === 0) {
         return (
-            <div className="review-sequence-empty">Keine Reihenfolge abgegeben</div>
+            <div className="review-sequence-empty">Ingen rekkefølge gitt</div>
         );
     }
 
@@ -213,7 +213,7 @@ const SequenceReview = ({userSubmittedAnswer, revealAnswers, practiceQuestion}) 
                         <div className="review-sequence-content">
                             {answer
                                 ? <AnswerContent answer={answer} index={originalIndex} className="review-sequence-answer"/>
-                                : <span>Antwort {originalIndex + 1}</span>}
+                                : <span>Svar {originalIndex + 1}</span>}
                         </div>
                         <div className="review-sequence-status">
                             <FontAwesomeIcon icon={isCorrectSpot ? faCheck : faX}/>
@@ -288,10 +288,10 @@ export const ClientAnswerReview = ({
     }
 
     return (
-        <section className="client-answer-review" aria-label="Deine abgegebene Antwort">
+        <section className="client-answer-review" aria-label="Ditt innsendte svar">
             <header className="client-answer-review-header">
                 <FontAwesomeIcon icon={headerIcon}/>
-                <span>Deine Antwort</span>
+                <span>Ditt svar</span>
             </header>
             <div className="client-answer-review-body">
                 {body}

@@ -19,23 +19,23 @@ export const QuizSettingsPanel = ({settings, onChange}) => {
     };
 
     const difficultyOptions = [
-        {value: "none", label: "Keine Angabe", description: "Keine Schwierigkeit angegeben", icon: faSignal},
-        {value: "easy", label: "Einfach", description: "Für Einsteiger", icon: faSignal},
-        {value: "medium", label: "Mittel", description: "Fortgeschrittene Fragen", icon: faSignal},
-        {value: "hard", label: "Schwer", description: "Anspruchsvolle Fragen", icon: faSignal},
+        {value: "none", label: "Ikke angitt", description: "Ingen vanskelighetsgrad angitt", icon: faSignal},
+        {value: "easy", label: "Enkelt", description: "For nybegynnere", icon: faSignal},
+        {value: "medium", label: "Middels", description: "Avanserte spørsmål", icon: faSignal},
+        {value: "hard", label: "Vanskelig", description: "Krevende spørsmål", icon: faSignal},
     ];
 
     const timerOptions = [
-        {value: "15", label: "15 Sekunden", description: "Sehr schnelle Fragen", icon: faClock},
-        {value: "30", label: "30 Sekunden", description: "Schnelle Fragen", icon: faClock},
-        {value: "60", label: "60 Sekunden", description: "Eine Minute pro Frage", icon: faClock},
-        {value: "120", label: "2 Minuten", description: "Mehr Zeit zum Nachdenken", icon: faClock},
-        {value: "-1", label: "Unbegrenzt", description: "Kein Zeitlimit", icon: faClock},
+        {value: "15", label: "15 sekunder", description: "Veldig raske spørsmål", icon: faClock},
+        {value: "30", label: "30 sekunder", description: "Raske spørsmål", icon: faClock},
+        {value: "60", label: "60 sekunder", description: "Ett minutt per spørsmål", icon: faClock},
+        {value: "120", label: "2 minutter", description: "Mer tid til å tenke", icon: faClock},
+        {value: "-1", label: "Ubegrenset", description: "Ingen tidsbegrensning", icon: faClock},
     ];
 
     const scoringOptions = [
-        {value: "time-based", label: "Zeitbasiert", description: "Schnellere Antworten = mehr Punkte", icon: faCoins},
-        {value: "flat", label: "Gleichmäßig", description: "Feste Punkte pro richtiger Antwort", icon: faCoins},
+        {value: "time-based", label: "Tidsbasert", description: "Raskere svar = flere poeng", icon: faCoins},
+        {value: "flat", label: "Lik fordeling", description: "Faste poeng per riktig svar", icon: faCoins},
     ];
 
     return (
@@ -46,20 +46,20 @@ export const QuizSettingsPanel = ({settings, onChange}) => {
             transition={{duration: 0.25, delay: 0.1, ease: "easeOut"}}
         >
             <div className="settings-header">
-                <h3>Quiz-Einstellungen</h3>
+                <h3>Quiz-innstillinger</h3>
             </div>
 
             <div className="settings-section">
-                <div className="section-title">Über das Quiz</div>
+                <div className="section-title">Om quizen</div>
 
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faAlignLeft}/>
-                        <span>Beschreibung</span>
+                        <span>Beskrivelse</span>
                     </div>
                     <textarea
                         className="settings-textarea"
-                        placeholder="Worum geht es in diesem Quiz?"
+                        placeholder="Hva handler denne quizen om?"
                         value={s.description}
                         onChange={(e) => update("description", e.target.value)}
                         maxLength={300}
@@ -71,69 +71,69 @@ export const QuizSettingsPanel = ({settings, onChange}) => {
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faSignal}/>
-                        <span>Schwierigkeit</span>
+                        <span>Vanskelighetsgrad</span>
                     </div>
                     <SelectBox
                         value={s.difficulty || "none"}
                         onChange={(v) => update("difficulty", v === "none" ? null : v)}
                         options={difficultyOptions}
-                        placeholder="Schwierigkeit auswählen..."
+                        placeholder="Velg vanskelighetsgrad..."
                     />
                 </div>
             </div>
 
             <div className="settings-section">
-                <div className="section-title">Spielablauf</div>
+                <div className="section-title">Spillflyt</div>
 
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faShuffle}/>
-                        <span>Fragen mischen</span>
+                        <span>Bland spørsmål</span>
                     </div>
                     <div className="toggle-row" onClick={() => update("shuffleQuestions", !s.shuffleQuestions)}>
                         <div className={`toggle ${s.shuffleQuestions ? "active" : ""}`}>
                             <div className="toggle-knob"/>
                         </div>
-                        <span className="toggle-text">{s.shuffleQuestions ? "Ein" : "Aus"}</span>
+                        <span className="toggle-text">{s.shuffleQuestions ? "På" : "Av"}</span>
                     </div>
                 </div>
 
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faShuffle}/>
-                        <span>Antworten mischen</span>
+                        <span>Bland svar</span>
                     </div>
                     <div className="toggle-row" onClick={() => update("shuffleAnswers", !s.shuffleAnswers)}>
                         <div className={`toggle ${s.shuffleAnswers ? "active" : ""}`}>
                             <div className="toggle-knob"/>
                         </div>
-                        <span className="toggle-text">{s.shuffleAnswers ? "Ein" : "Aus"}</span>
+                        <span className="toggle-text">{s.shuffleAnswers ? "På" : "Av"}</span>
                     </div>
                 </div>
 
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faClock}/>
-                        <span>Standard-Zeitlimit</span>
+                        <span>Standard tidsbegrensning</span>
                     </div>
                     <SelectBox
                         value={String(s.defaultTimer)}
                         onChange={(v) => update("defaultTimer", parseInt(v))}
                         options={timerOptions}
-                        placeholder="Zeitlimit auswählen..."
+                        placeholder="Velg tidsbegrensning..."
                     />
                 </div>
 
                 <div className="setting-group">
                     <div className="setting-label">
                         <FontAwesomeIcon icon={faCoins}/>
-                        <span>Punktevergabe</span>
+                        <span>Poengtildeling</span>
                     </div>
                     <SelectBox
                         value={s.scoringMode}
                         onChange={(v) => update("scoringMode", v)}
                         options={scoringOptions}
-                        placeholder="Punktevergabe auswählen..."
+                        placeholder="Velg poengtildeling..."
                     />
                 </div>
             </div>

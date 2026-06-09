@@ -16,11 +16,11 @@ export const LoginDialog = ({isOpen, onClose, onSuccess}) => {
 
     const handleConfirm = async () => {
         if (!username.trim()) {
-            setError('Benutzername ist erforderlich');
+            setError('Brukernavn er påkrevd');
             return;
         }
         if (!password) {
-            setError('Passwort ist erforderlich');
+            setError('Passord er påkrevd');
             return;
         }
 
@@ -29,13 +29,13 @@ export const LoginDialog = ({isOpen, onClose, onSuccess}) => {
 
         try {
             await login(username.trim(), password);
-            toast.success('Erfolgreich angemeldet.');
+            toast.success('Innlogging vellykket.');
             setUsername('');
             setPassword('');
             setError('');
             onSuccess?.();
         } catch (err) {
-            setError(err.message || 'Anmeldung fehlgeschlagen.');
+            setError(err.message || 'Innlogging mislyktes.');
         } finally {
             setLoading(false);
         }
@@ -57,27 +57,27 @@ export const LoginDialog = ({isOpen, onClose, onSuccess}) => {
             title={
                 <div className="login-dialog-title">
                     <FontAwesomeIcon icon={faRightToBracket} className="login-dialog-title-icon"/>
-                    Anmelden
+                    Logg inn
                 </div>
             }
-            confirmText={loading ? "..." : "Anmelden"}
-            cancelText="Abbrechen"
+            confirmText={loading ? "..." : "Logg inn"}
+            cancelText="Avbryt"
             className="login-dialog"
         >
             <div className="login-dialog-content">
                 <p className="login-dialog-text">
-                    Bitte melde dich mit deinem <strong>Benutzerkonto</strong> an.
+                    Logg inn med din <strong>brukerkonto</strong>.
                 </p>
                 <div className="login-input-wrapper">
                     <Input
-                        placeholder="Benutzername"
+                        placeholder="Brukernavn"
                         value={username}
                         onChange={(e) => {setUsername(e.target.value); setError('');}}
                         onKeyDown={(e) => e.key === 'Enter' && handleConfirm()}
                     />
                     <Input
                         type="password"
-                        placeholder="Passwort"
+                        placeholder="Passord"
                         value={password}
                         onChange={(e) => {setPassword(e.target.value); setError('');}}
                         error={error}

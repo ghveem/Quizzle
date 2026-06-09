@@ -48,7 +48,7 @@ export const EndingHost = () => {
 
     const handleExportToExcel = () => {
         if (!analyticsData) {
-            toast.error('Keine Analytics-Daten zum Exportieren verfügbar');
+            toast.error('Ingen analysedata å eksportere');
             return;
         }
 
@@ -59,12 +59,12 @@ export const EndingHost = () => {
             toast.success(`Analytics exportiert: ${filename}`);
         } catch (error) {
             console.error('Error exporting to Excel:', error);
-            toast.error('Fehler beim Exportieren der Daten');
+            toast.error('Feil ved eksportering av data');
         }
     };
 
     const viewTabs = [
-        {id: 'scoreboard', title: 'Ergebnisse', icon: faTrophy},
+        {id: 'scoreboard', title: 'Resultater', icon: faTrophy},
         {id: 'analytics', title: 'Analytics', icon: faChartBar}
     ];
 
@@ -75,7 +75,7 @@ export const EndingHost = () => {
                 <SoundControl />
             </div>
 
-            <div className="view-toggle" role="tablist" aria-label="Ansicht wechseln">
+            <div className="view-toggle" role="tablist" aria-label="Bytt visning">
                 {viewTabs.map(tab => (
                     <button
                         key={tab.id}
@@ -93,7 +93,7 @@ export const EndingHost = () => {
             {activeView === 'analytics' && analyticsData && (
                 <div className="export-button-container">
                     <Button
-                        text="Als Excel herunterladen"
+                        text="Last ned som Excel"
                         icon={faDownload}
                         onClick={handleExportToExcel}
                         type="compact green"
@@ -104,7 +104,7 @@ export const EndingHost = () => {
             {activeView === 'scoreboard' && (
                 <>
                     <div className="ending-home-button">
-                        <Button onClick={() => location.reload()} text="Startseite"
+                        <Button onClick={() => location.reload()} text="Hjem"
                                 padding="1rem 1.5rem" icon={faHouse}/>
                     </div>
                     {(() => {

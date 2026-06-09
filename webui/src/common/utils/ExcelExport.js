@@ -25,26 +25,26 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
     const overviewData = [
         ['Quizzle Analytics Export'],
         [''],
-        ['Quiz Informationen'],
-        ['Quiz Typ', isLiveQuiz ? 'Live Quiz' : 'Übungsquiz'],
-        ['Quiz Name', quizName],
-        ['Export Datum', new Date().toLocaleDateString('de-DE')],
-        ['Export Zeit', new Date().toLocaleTimeString('de-DE')],
+        ['Quizinformasjon'],
+        ['Quiztype', isLiveQuiz ? 'Live Quiz' : 'Øvingsquiz'],
+        ['Quiznavn', quizName],
+        ['Eksportdato', new Date().toLocaleDateString('nb-NO')],
+        ['Eksporttid', new Date().toLocaleTimeString('nb-NO')],
         [''],
-        ['Klassen Übersicht'],
-        ['Gesamte Schüler', classAnalytics.totalStudents],
-        ['Gesamte Fragen', classAnalytics.totalQuestions],
-        ['Durchschnittliche Punktzahl', classAnalytics.averageScore],
-        ['Durchschnittliche Genauigkeit (%)', classAnalytics.averageAccuracy],
-        ['Fragen die Überprüfung benötigen', classAnalytics.questionsNeedingReview],
-        ['Schüler die Aufmerksamkeit benötigen', classAnalytics.studentsNeedingAttention],
-        ['Teilnahmerate (%)', classAnalytics.participationRate || 100]
+        ['Klasseoversikt'],
+        ['Totalt elever', classAnalytics.totalStudents],
+        ['Totalt spørsmål', classAnalytics.totalQuestions],
+        ['Gjennomsnittlig poengsum', classAnalytics.averageScore],
+        ['Gjennomsnittlig nøyaktighet (%)', classAnalytics.averageAccuracy],
+        ['Spørsmål som trenger gjennomgang', classAnalytics.questionsNeedingReview],
+        ['Elever som trenger oppfølging', classAnalytics.studentsNeedingAttention],
+        ['Deltakelsesrate (%)', classAnalytics.participationRate || 100]
     ];
 
     if (isLiveQuiz) {
-        overviewData.push(['Gesamte Versuche', classAnalytics.totalAttempts || 'N/A']);
+        overviewData.push(['Totalt forsøk', classAnalytics.totalAttempts || 'N/A']);
     } else {
-        overviewData.push(['Gesamte Versuche', classAnalytics.totalAttempts]);
+        overviewData.push(['Totalt forsøk', classAnalytics.totalAttempts]);
     }
 
     const overviewSheet = XLSX.utils.aoa_to_sheet(overviewData);
@@ -52,27 +52,27 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
     XLSX.utils.book_append_sheet(workbook, overviewSheet, 'Übersicht');
 
     const studentHeaders = [
-        'Schüler Name',
-        'Charakter',
-        'Gesamte Punkte',
-        'Richtige Antworten',
-        'Teilweise richtige Antworten',
-        'Falsche Antworten',
-        'Gesamte beantwortet',
-        'Genauigkeit (%)',
-        'Benötigt Aufmerksamkeit',
-        'Leistungsniveau'
+        'Elevnavn',
+        'Karakter',
+        'Totale poeng',
+        'Riktige svar',
+        'Delvis riktige svar',
+        'Gale svar',
+        'Totalt besvart',
+        'Nøyaktighet (%)',
+        'Trenger oppfølging',
+        'Prestasjonsnivå'
     ];
 
     if (!isLiveQuiz) {
-        studentHeaders.splice(8, 0, 'Versuche', 'Durchschnittliche Punktzahl');
+        studentHeaders.splice(8, 0, 'Versuche', 'Gjennomsnittlig poengsum');
     }
 
     const studentData = [studentHeaders];
 
     studentAnalytics.forEach(student => {
-        const performanceLevel = student.accuracy >= 80 ? 'Ausgezeichnet' :
-            student.accuracy >= 60 ? 'Gut' : 'Verbesserung nötig';
+        const performanceLevel = student.accuracy >= 80 ? 'Utmerket' :
+            student.accuracy >= 60 ? 'Bra' : 'Trenger forbedring';
 
         const row = [
             student.name,
@@ -83,7 +83,7 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
             student.incorrectAnswers,
             student.totalAnswered,
             student.accuracy,
-            student.needsAttention ? 'Ja' : 'Nein',
+            student.needsAttention ? 'Ja' : 'Nei',
             performanceLevel
         ];
 
@@ -96,27 +96,27 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
 
     const studentSheet = XLSX.utils.aoa_to_sheet(studentData);
     autoSizeColumns(studentSheet, studentData);
-    XLSX.utils.book_append_sheet(workbook, studentSheet, 'Schüler Analytics');
+    XLSX.utils.book_append_sheet(workbook, studentSheet, 'Elevanalyse');
 
     const questionHeaders = [
-        'Frage Nr.',
-        'Frage Titel',
-        'Frage Typ',
-        'Gesamte Antworten',
-        'Richtige Anzahl',
-        'Teilweise richtige Anzahl',
-        'Falsche Anzahl',
-        'Richtige Prozent (%)',
-        'Schwierigkeitsgrad',
-        'Benötigt Überprüfung'
+        'Spørsmål nr.',
+        'Spørsmålstittel',
+        'Spørsmålstype',
+        'Totalt svar',
+        'Antall riktige',
+        'Antall delvis riktige',
+        'Antall gale',
+        'Riktig prosent (%)',
+        'Vanskelighetsgrad',
+        'Trenger gjennomgang'
     ];
 
     const questionData = [questionHeaders];
 
     questionAnalytics.forEach(question => {
-        const difficultyGerman = question.difficulty === 'easy' ? 'Einfach' :
-            question.difficulty === 'medium' ? 'Mittel' :
-                question.difficulty === 'hard' ? 'Schwer' : 'Unbekannt';
+        const difficultyGerman = question.difficulty === 'easy' ? 'Enkelt' :
+            question.difficulty === 'medium' ? 'Middels' :
+                question.difficulty === 'hard' ? 'Vanskelig' : 'Ukjent';
 
         questionData.push([
             question.questionIndex + 1,
@@ -128,29 +128,29 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
             question.incorrectCount,
             question.correctPercentage,
             difficultyGerman,
-            question.needsReview ? 'Ja' : 'Nein'
+            question.needsReview ? 'Ja' : 'Nei'
         ]);
     });
 
     const questionSheet = XLSX.utils.aoa_to_sheet(questionData);
     autoSizeColumns(questionSheet, questionData);
-    XLSX.utils.book_append_sheet(workbook, questionSheet, 'Fragen Analytics');
+    XLSX.utils.book_append_sheet(workbook, questionSheet, 'Spørsmålsanalyse');
 
     const summaryData = [
-        ['Zusammenfassung Statistiken'],
+        ['Sammendrag statistikk'],
         [''],
-        ['Fragen Schwierigkeitsverteilung'],
-        ['Einfache Fragen', questionAnalytics.filter(q => q.difficulty === 'easy').length],
-        ['Mittlere Fragen', questionAnalytics.filter(q => q.difficulty === 'medium').length],
-        ['Schwere Fragen', questionAnalytics.filter(q => q.difficulty === 'hard').length],
+        ['Spørsmålsvanskelighetsfordeling'],
+        ['Enkle spørsmål', questionAnalytics.filter(q => q.difficulty === 'easy').length],
+        ['Middels spørsmål', questionAnalytics.filter(q => q.difficulty === 'medium').length],
+        ['Vanskelige spørsmål', questionAnalytics.filter(q => q.difficulty === 'hard').length],
         [''],
-        ['Schüler Leistungsverteilung'],
-        ['Ausgezeichnet (≥80%)', studentAnalytics.filter(s => s.accuracy >= 80).length],
-        ['Gut (60-79%)', studentAnalytics.filter(s => s.accuracy >= 60 && s.accuracy < 80).length],
-        ['Verbesserung nötig (<60%)', studentAnalytics.filter(s => s.accuracy < 60).length],
+        ['Elevprestasjonsfordeling'],
+        ['Utmerket (≥80%)', studentAnalytics.filter(s => s.accuracy >= 80).length],
+        ['Bra (60-79%)', studentAnalytics.filter(s => s.accuracy >= 60 && s.accuracy < 80).length],
+        ['Trenger forbedring (<60%)', studentAnalytics.filter(s => s.accuracy < 60).length],
         [''],
-        ['Top 5 Schüler'],
-        ['Rang', 'Name', 'Punktzahl', 'Genauigkeit (%)']
+        ['Topp 5 elever'],
+        ['Rang', 'Name', 'Punktzahl', 'Nøyaktighet (%)']
     ];
 
     const sortedStudents = [...studentAnalytics]
@@ -168,7 +168,7 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
 
     const summarySheet = XLSX.utils.aoa_to_sheet(summaryData);
     autoSizeColumns(summarySheet, summaryData);
-    XLSX.utils.book_append_sheet(workbook, summarySheet, 'Zusammenfassung');
+    XLSX.utils.book_append_sheet(workbook, summarySheet, 'Sammendrag');
 
     const timestamp = new Date().toISOString().slice(0, 19).replace(/[:-]/g, '');
     const filename = `${quizName}_Analytics_${timestamp}.xlsx`;
@@ -180,7 +180,7 @@ const exportAnalyticsToExcel = (analyticsData, quizData = null, isLiveQuiz = fal
 
 export const exportPracticeResultsToExcel = (results, practiceCode) => {
     const analyticsData = results.analytics;
-    const quizName = `Übungsquiz_${practiceCode}`;
+    const quizName = `Oevingsquiz_${practiceCode}`;
 
     return exportAnalyticsToExcel(analyticsData, results.quiz, false, quizName);
 };

@@ -20,21 +20,21 @@ import toast from "react-hot-toast";
 import "./styles.sass";
 
 const TABS = [
-    {id: "topic", label: "Thema", icon: faPenToSquare, description: "Fragen aus einem Thema generieren"},
-    {id: "pdf", label: "PDF", icon: faFilePdf, description: "Fragen aus einem PDF-Dokument"},
-    {id: "url", label: "URL", icon: faLink, description: "Fragen aus einer Website"},
-    {id: "wikipedia", label: "Wikipedia", icon: faBookOpen, description: "Fragen aus einem Wikipedia-Artikel"}
+    {id: "topic", label: "Emne", icon: faPenToSquare, description: "Generer spørsmål fra et emne"},
+    {id: "pdf", label: "PDF", icon: faFilePdf, description: "Spørsmål fra et PDF-dokument"},
+    {id: "url", label: "URL", icon: faLink, description: "Spørsmål fra en nettside"},
+    {id: "wikipedia", label: "Wikipedia", icon: faBookOpen, description: "Spørsmål fra en Wikipedia-artikkel"}
 ];
 
 const DIFFICULTIES = [
-    {value: "none", label: "Automatisch"},
-    {value: "easy", label: "Einfach"},
-    {value: "medium", label: "Mittel"},
-    {value: "hard", label: "Schwer"}
+    {value: "none", label: "Automatisk"},
+    {value: "easy", label: "Enkelt"},
+    {value: "medium", label: "Middels"},
+    {value: "hard", label: "Vanskelig"}
 ];
 
 const WIKI_LANGUAGES = [
-    {value: "de", label: "Deutsch"},
+    {value: "de", label: "Tysk"},
     {value: "en", label: "English"},
     {value: "fr", label: "Français"},
     {value: "es", label: "Español"},
@@ -88,11 +88,11 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
     const handlePdfSelect = (file) => {
         if (!file) return;
         if (file.type && file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-            toast.error("Bitte wähle eine PDF-Datei aus.");
+            toast.error("Velg en PDF-fil.");
             return;
         }
         if (file.size > MAX_PDF_SIZE) {
-            toast.error("PDF ist zu groß (max 25 MB).");
+            toast.error("PDF er for stor (maks 25 MB).");
             return;
         }
         setPdfFile(file);
@@ -118,13 +118,13 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
         try {
             let body;
             if (activeTab === "url") {
-                if (!url.trim()) throw new Error("Bitte gib eine URL ein.");
+                if (!url.trim()) throw new Error("Skriv inn en URL.");
                 body = {type: "url", url: url.trim()};
             } else if (activeTab === "wikipedia") {
-                if (!wikiQuery.trim()) throw new Error("Bitte gib einen Suchbegriff ein.");
+                if (!wikiQuery.trim()) throw new Error("Skriv inn et søkeord.");
                 body = {type: "wikipedia", query: wikiQuery.trim(), lang: wikiLang};
             } else if (activeTab === "pdf") {
-                if (!pdfFile) throw new Error("Bitte wähle eine PDF-Datei aus.");
+                if (!pdfFile) throw new Error("Velg en PDF-fil.");
                 const base64 = await fileToBase64(pdfFile);
                 body = {type: "pdf", pdfBase64: base64};
             } else {
@@ -134,7 +134,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
             if (!result?.text) throw new Error("Keine Textdaten erhalten.");
             return result;
         } catch (e) {
-            toast.error(e.message || "Quelle konnte nicht geladen werden.");
+            toast.error(e.message || "Kunne ikke laste kilden.");
             return null;
         } finally {
             setExtracting(false);
@@ -205,10 +205,10 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                 <FontAwesomeIcon icon={faWandMagicSparkles}/>
                             </div>
                             <div className="ai-ad-title">
-                                <h2>KI-Quiz generieren</h2>
-                                <p>Wähle eine Quelle und lass die KI ein Quiz erstellen</p>
+                                <h2>Generer KI-quiz</h2>
+                                <p>Velg en kilde og la KI lage en quiz</p>
                             </div>
-                            <button className="ai-ad-close" onClick={onClose} aria-label="Schließen">
+                            <button className="ai-ad-close" onClick={onClose} aria-label="Lukk">
                                 <FontAwesomeIcon icon={faTimes}/>
                             </button>
                         </div>
@@ -230,23 +230,23 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                         <div className="ai-ad-body">
                             {activeTab === "topic" && (
                                 <div className="ai-ad-section">
-                                    <label className="ai-ad-label">Thema</label>
+                                    <label className="ai-ad-label">Emne</label>
                                     <textarea
                                         className="ai-ad-textarea"
-                                        placeholder="z.B. Die Französische Revolution, Photosynthese, Römische Kaiserzeit..."
+                                        placeholder="f.eks. Den franske revolusjon, fotosyntese, romerriket..."
                                         value={topic}
                                         onChange={(e) => setTopic(e.target.value)}
                                         maxLength={400}
                                         rows={3}
                                         autoFocus
                                     />
-                                    <div className="ai-ad-hint">Beschreibe das Thema – je genauer, desto besser das Quiz. ({topic.length}/400)</div>
+                                    <div className="ai-ad-hint">Beskriv emnet – jo mer presist, jo bedre quiz. ({topic.length}/400)</div>
                                 </div>
                             )}
 
                             {activeTab === "pdf" && (
                                 <div className="ai-ad-section">
-                                    <label className="ai-ad-label">PDF-Dokument</label>
+                                    <label className="ai-ad-label">PDF-dokument</label>
                                     <div
                                         className={`ai-ad-dropzone ${dragActive ? 'active' : ''} ${pdfFile ? 'has-file' : ''}`}
                                         onDragOver={handleDragOver}
@@ -275,7 +275,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                                         e.stopPropagation();
                                                         setPdfFile(null);
                                                     }}
-                                                    aria-label="Entfernen"
+                                                    aria-label="Fjern"
                                                 >
                                                     <FontAwesomeIcon icon={faTimes}/>
                                                 </button>
@@ -284,8 +284,8 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                             <>
                                                 <FontAwesomeIcon icon={faUpload} className="ai-ad-dropzone-icon"/>
                                                 <div className="ai-ad-dropzone-text">
-                                                    <strong>PDF hier ablegen</strong>
-                                                    <span>oder klicken zum Auswählen (max. 25 MB)</span>
+                                                    <strong>Slipp PDF her</strong>
+                                                    <span>eller klikk for å velge (maks 25 MB)</span>
                                                 </div>
                                             </>
                                         )}
@@ -295,7 +295,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
 
                             {activeTab === "url" && (
                                 <div className="ai-ad-section">
-                                    <label className="ai-ad-label">Website-URL</label>
+                                    <label className="ai-ad-label">Nettside-URL</label>
                                     <input
                                         className="ai-ad-input"
                                         type="url"
@@ -304,13 +304,13 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                         onChange={(e) => setUrl(e.target.value)}
                                         autoFocus
                                     />
-                                    <div className="ai-ad-hint">Die Website wird gelesen und als Quelle verwendet.</div>
+                                    <div className="ai-ad-hint">Nettsiden leses og brukes som kilde.</div>
                                 </div>
                             )}
 
                             {activeTab === "wikipedia" && (
                                 <div className="ai-ad-section">
-                                    <label className="ai-ad-label">Wikipedia-Artikel</label>
+                                    <label className="ai-ad-label">Wikipedia-artikkel</label>
                                     <div className="ai-ad-row">
                                         <input
                                             className="ai-ad-input ai-ad-input-grow"
@@ -325,18 +325,18 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                                 value={wikiLang}
                                                 onChange={setWikiLang}
                                                 options={WIKI_LANGUAGES}
-                                                ariaLabel="Sprache"
+                                                ariaLabel="Språk"
                                             />
                                         </div>
                                     </div>
-                                    <div className="ai-ad-hint">Der Artikeltext wird als Faktenbasis verwendet.</div>
+                                    <div className="ai-ad-hint">Artikkelteksten brukes som faktagrunnlag.</div>
                                 </div>
                             )}
 
                             <div className="ai-ad-options">
                                 <div className="ai-ad-option">
                                     <label className="ai-ad-label-sm">
-                                        <FontAwesomeIcon icon={faHashtag}/> Anzahl Fragen
+                                        <FontAwesomeIcon icon={faHashtag}/> Antall spørsmål
                                     </label>
                                     <input
                                         className="ai-ad-input ai-ad-input-sm"
@@ -356,7 +356,7 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                         value={difficulty}
                                         onChange={setDifficulty}
                                         options={DIFFICULTIES}
-                                        ariaLabel="Schwierigkeit"
+                                        ariaLabel="Vanskelighetsgrad"
                                     />
                                 </div>
                             </div>
@@ -370,23 +370,23 @@ export const AIAdvancedDialog = ({isOpen, onClose, onGenerate, hasExistingMetada
                                 />
                                 <span className="ai-ad-toggle-slider"/>
                                 <div className="ai-ad-toggle-label">
-                                    <strong>Titel & Beschreibung automatisch erstellen</strong>
+                                    <strong>Lag tittel og beskrivelse automatisk</strong>
                                     <span>
                                         {hasExistingMetadata
-                                            ? "Titel oder Beschreibung sind bereits gesetzt"
-                                            : "Die KI füllt Quiz-Titel und Beschreibung aus, bevor die Fragen erstellt werden"}
+                                            ? "Tittel eller beskrivelse er allerede satt"
+                                            : "KI fyller ut quiz-tittel og beskrivelse før spørsmålene lages"}
                                     </span>
                                 </div>
                             </label>
                         </div>
 
                         <div className="ai-ad-footer">
-                            <Button onClick={onClose} type="secondary compact" text="Abbrechen"/>
+                            <Button onClick={onClose} type="secondary compact" text="Avbryt"/>
                             <Button
                                 onClick={handleSubmit}
                                 type="primary compact"
                                 icon={faWandMagicSparkles}
-                                text={extracting ? "Bitte warten..." : "Quiz generieren"}
+                                text={extracting ? "Vennligst vent..." : "Generer quiz"}
                                 disabled={!canSubmit()}
                             />
                         </div>

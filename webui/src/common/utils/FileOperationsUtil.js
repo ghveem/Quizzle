@@ -93,7 +93,7 @@ const handleImageUpload = (file, onSuccess, onError) => {
         if (onSuccess) onSuccess(e.target.result);
     };
     reader.onerror = () => {
-        if (onError) onError(new Error("Fehler beim Lesen der Datei."));
+        if (onError) onError(new Error("Feil ved lesing av fil."));
     };
     reader.readAsDataURL(file);
 };
