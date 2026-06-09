@@ -10,18 +10,18 @@ module.exports.questionValidation = Joi.object({
             return trimmed;
         })
         .messages({
-            'string.min': 'Fragetitel darf nicht leer sein',
-            'string.max': 'Fragetitel darf maximal 200 Zeichen lang sein'
+            'string.min': 'Spørsmålstittel kan ikke være tom',
+            'string.max': 'Spørsmålstittel kan maks være 200 tegn'
         }),
     type: Joi.string().valid('multiple-choice', 'true-false', 'text', 'sequence', 'slider').required(),
     timer: Joi.number().integer().min(-1).max(3600).optional()
         .messages({
-            'number.min': 'Timer muss -1 (unbegrenzt) oder eine positive Zahl sein',
-            'number.max': 'Timer darf maximal 3600 Sekunden (1 Stunde) betragen'
+            'number.min': 'Timer må være -1 (ubegrenset) eller et positivt tall',
+            'number.max': 'Timer kan maks være 3600 sekunder (1 time)'
         }),
     pointMultiplier: Joi.string().valid('none', 'double').optional()
         .messages({
-            'any.only': 'Punktemultiplikator muss "none" oder "double" sein'
+            'any.only': 'Poengangivelse må være "none" eller "double"'
         }),
     b64_image: Joi.string().max(10000000),
     answers: Joi.when('type', {
@@ -46,8 +46,8 @@ module.exports.questionValidation = Joi.object({
                     return trimmed;
                 })
                 .messages({
-                    'string.min': 'Antwort darf nicht leer sein',
-                    'string.max': 'Antwort darf maximal 150 Zeichen lang sein'
+                    'string.min': 'Svar kan ikke være tomt',
+                    'string.max': 'Svar kan maks være 150 tegn'
                 })
         })).min(1).max(10),
         otherwise: Joi.when('type', {
@@ -91,14 +91,14 @@ module.exports.questionValidation = Joi.object({
                 }
                 return answers;
             }).messages({
-                'array.correctCount': 'Wahr/Falsch-Fragen müssen genau eine richtige Antwort haben'
+                'array.correctCount': 'Sant/Usant-spørsmål må ha nøyaktig ett riktig svar'
             }),
             otherwise: Joi.array().items(Joi.object({
                 type: Joi.string().valid('text', 'image').required(),
                 content: Joi.string().required().min(1).max(10000000)
                     .messages({
-                        'string.min': 'Bild-URL darf nicht leer sein',
-                        'string.max': 'Bild ist zu groß'
+                        'string.min': 'Bilde-URL kan ikke være tom',
+                        'string.max': 'Bildet er for stort'
                     }),
                 is_correct: Joi.boolean().required()
             })).min(2).max(6)
@@ -128,13 +128,13 @@ module.exports.quizUpload = Joi.object({
             return trimmed;
         })
         .messages({
-            'string.min': 'Quiz-Titel darf nicht leer sein',
-            'string.max': 'Quiz-Titel darf maximal 100 Zeichen lang sein'
+            'string.min': 'Quiz-tittel kan ikke være tom',
+            'string.max': 'Quiz-tittel kan maks være 100 tegn'
         }),
     settings: module.exports.settingsValidation.optional(),
     questions: Joi.array().items(module.exports.questionValidation).min(1).max(50).required()
         .messages({
-            'array.min': 'Quiz muss mindestens eine Frage enthalten',
-            'array.max': 'Quiz darf maximal 50 Fragen enthalten'
+            'array.min': 'Quiz må inneholde minst ett spørsmål',
+            'array.max': 'Quiz kan maks inneholde 50 spørsmål'
         })
 });

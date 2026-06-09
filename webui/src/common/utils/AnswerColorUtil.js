@@ -9,7 +9,7 @@ export const getAnswerShapeByIndex = (index) => ANSWER_SHAPES[index % ANSWER_SHA
 
 export const getTrueFalseAnswerColor = (answer) => {
     const content = answer.content?.toString().toLowerCase();
-    if (content === 'true' || content === 'wahr' || content === 'richtig') return "#26890C";
+    if (content === 'true' || content === 'sant' || content === 'wahr' || content === 'richtig') return "#26890C";
     return "#E21B3C";
 };
 
