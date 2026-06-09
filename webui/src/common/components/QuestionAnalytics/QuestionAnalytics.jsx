@@ -1,7 +1,7 @@
 import React from 'react';
 import './styles.sass';
 
-const DIFFICULTY_LABEL = {easy: 'Einfach', medium: 'Mittel', hard: 'Schwer'};
+const DIFFICULTY_LABEL = {easy: 'Enkelt', medium: 'Middels', hard: 'Vanskelig'};
 
 const QuestionAnalytics = ({analyticsData}) => {
     const {questionAnalytics} = analyticsData;
@@ -18,7 +18,7 @@ const QuestionAnalytics = ({analyticsData}) => {
                     return (
                         <div key={index} className="qa-row">
                             <div className="qa-top">
-                                <div className="qa-number">Frage {index + 1}</div>
+                                <div className="qa-number">Spørsmål {index + 1}</div>
                                 <div className={`qa-difficulty ${q.difficulty}`}>
                                     {DIFFICULTY_LABEL[q.difficulty] || '—'}
                                 </div>
@@ -34,9 +34,9 @@ const QuestionAnalytics = ({analyticsData}) => {
                             </div>
 
                             <div className="qa-counts">
-                                <span className="correct">{q.correctCount} richtig</span>
-                                {q.partialCount > 0 && <span className="partial">{q.partialCount} teilweise</span>}
-                                <span className="incorrect">{q.incorrectCount} falsch</span>
+                                <span className="correct">{q.correctCount} riktige</span>
+                                {q.partialCount > 0 && <span className="partial">{q.partialCount} delvis</span>}
+                                <span className="incorrect">{q.incorrectCount} feil</span>
                             </div>
                         </div>
                     );

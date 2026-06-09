@@ -55,7 +55,7 @@ services:
     volumes:
       - ./data:/quizzle/data
     environment:
-      - TZ=Europe/Berlin
+      - TZ=Europe/Oslo
     restart: unless-stopped`}</code></pre>
                     </div>
                 </motion.div>

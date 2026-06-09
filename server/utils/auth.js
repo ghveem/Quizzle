@@ -51,7 +51,7 @@ const createUser = (username, password, role = 'teacher') => {
     const data = readUsers();
 
     if (data.users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
-        return {error: 'Benutzername existiert bereits.'};
+        return {error: 'Brukernavnet er allerede i bruk.'};
     }
 
     const user = {
@@ -76,10 +76,10 @@ const login = (username, password) => {
 
     try {
         if (!verifyPassword(password, user.password)) {
-            return {error: 'Ungültige Anmeldedaten.'};
+            return {error: 'Ugyldig brukernavn eller passord.'};
         }
     } catch {
-        return {error: 'Ungültige Anmeldedaten.'};
+        return {error: 'Ugyldig brukernavn eller passord.'};
     }
 
     const token = generateToken();
@@ -130,7 +130,7 @@ const getUsers = () => {
 const deleteUser = (userId) => {
     const data = readUsers();
     const idx = data.users.findIndex(u => u.id === userId);
-    if (idx === -1) return {error: 'Benutzer nicht gefunden.'};
+    if (idx === -1) return {error: 'Bruker ikke funnet.'};
 
     const user = data.users[idx];
     data.users.splice(idx, 1);
@@ -145,7 +145,7 @@ const deleteUser = (userId) => {
 const updateUserRole = (userId, role) => {
     const data = readUsers();
     const user = data.users.find(u => u.id === userId);
-    if (!user) return {error: 'Benutzer nicht gefunden.'};
+    if (!user) return {error: 'Bruker ikke funnet.'};
 
     user.role = role;
     writeUsers(data);
@@ -156,7 +156,7 @@ const updateUserRole = (userId, role) => {
 const changePassword = (userId, newPassword) => {
     const data = readUsers();
     const user = data.users.find(u => u.id === userId);
-    if (!user) return {error: 'Benutzer nicht gefunden.'};
+    if (!user) return {error: 'Bruker ikke funnet.'};
 
     user.password = hashPassword(newPassword);
     writeUsers(data);

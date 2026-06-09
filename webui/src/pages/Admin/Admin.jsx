@@ -17,7 +17,7 @@ import toast from "react-hot-toast";
 import "./styles.sass";
 
 const AI_PROVIDERS = [
-    {value: '', label: 'Deaktiviert'},
+    {value: '', label: 'Deaktivert'},
     {value: 'openai', label: 'OpenAI'},
     {value: 'anthropic', label: 'Anthropic'},
     {value: 'google', label: 'Google'},
@@ -106,7 +106,7 @@ export const Admin = () => {
             setBrandImprint(data.branding?.imprint || '');
             setBrandPrivacy(data.branding?.privacy || '');
         } catch (error) {
-            toast.error('Einstellungen konnten nicht geladen werden.');
+            toast.error('Kunne ikke laste innstillinger.');
         } finally {
             setLoading(false);
         }
@@ -117,7 +117,7 @@ export const Admin = () => {
             const data = await jsonRequest('/admin/users');
             setUsers(data.users || []);
         } catch (error) {
-            toast.error('Benutzer konnten nicht geladen werden.');
+            toast.error('Kunne ikke laste brukere.');
         }
     };
 
@@ -126,9 +126,9 @@ export const Admin = () => {
             await putRequest('/admin/settings', {
                 config: {ai: {provider: aiProvider, apiKey: aiApiKey, model: aiModel, baseUrl: aiBaseUrl}}
             });
-            toast.success('KI-Einstellungen gespeichert.');
+            toast.success('KI-innstillinger lagret.');
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Speichern.');
+            toast.error(error.message || 'Feil ved lagring.');
         }
     };
 
@@ -137,9 +137,9 @@ export const Admin = () => {
             await putRequest('/admin/settings', {
                 config: {media: {unsplashAccessKey, giphyApiKey}}
             });
-            toast.success('Medien-Einstellungen gespeichert.');
+            toast.success('Medieinnstillinger lagret.');
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Speichern.');
+            toast.error(error.message || 'Feil ved lagring.');
         }
     };
 
@@ -148,9 +148,9 @@ export const Admin = () => {
             await putRequest('/admin/settings', {
                 branding: {name: brandName, color: brandColor, imprint: brandImprint, privacy: brandPrivacy}
             });
-            toast.success('Branding gespeichert. Änderungen werden nach einem Neustart wirksam.');
+            toast.success('Profil lagret. Endringer trer i kraft etter en omstart.');
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Speichern.');
+            toast.error(error.message || 'Feil ved lagring.');
         }
     };
 
@@ -159,7 +159,7 @@ export const Admin = () => {
         if (!file) return;
 
         if (file.size > 5 * 1024 * 1024) {
-            toast.error('Bild ist zu groß (max. 5 MB).');
+            toast.error('Bildet er for stort (maks. 5 MB).');
             return;
         }
 
@@ -177,30 +177,30 @@ export const Admin = () => {
 
         try {
             await putRequest(`/admin/branding/${type}`, {image});
-            toast.success(`${type === 'logo' ? 'Logo' : 'Banner'} hochgeladen.`);
+            toast.success(`${type === 'logo' ? 'Logo' : 'Banner'} lastet opp.`);
             if (type === 'logo') setLogoPreview(null);
             else setTitlePreview(null);
             refreshBranding?.();
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Hochladen.');
+            toast.error(error.message || 'Feil ved opplasting.');
         }
     };
 
     const resetImage = async (type) => {
         try {
             await deleteRequest(`/admin/branding/${type}`);
-            toast.success(`${type === 'logo' ? 'Logo' : 'Banner'} zurückgesetzt.`);
+            toast.success(`${type === 'logo' ? 'Logo' : 'Banner'} tilbakestilt.`);
             if (type === 'logo') setLogoPreview(null);
             else setTitlePreview(null);
             refreshBranding?.();
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Zurücksetzen.');
+            toast.error(error.message || 'Feil ved tilbakestilling.');
         }
     };
 
     const createUser = async () => {
         if (!newUsername.trim() || !newPassword) {
-            setNewUserError('Alle Felder sind erforderlich.');
+            setNewUserError('Alle felt er påkrevd.');
             return;
         }
         try {
@@ -209,7 +209,7 @@ export const Admin = () => {
                 password: newPassword,
                 role: newRole
             });
-            toast.success(`Benutzer "${newUsername}" erstellt.`);
+            toast.success(`Bruker "${newUsername}" opprettet.`);
             setShowNewUserDialog(false);
             setNewUsername('');
             setNewPassword('');
@@ -217,18 +217,18 @@ export const Admin = () => {
             setNewUserError('');
             loadUsers();
         } catch (error) {
-            setNewUserError(error.message || 'Fehler beim Erstellen.');
+            setNewUserError(error.message || 'Feil ved oppretting.');
         }
     };
 
     const deleteUserHandler = async (userId, username) => {
-        if (!confirm(`Benutzer "${username}" wirklich löschen?`)) return;
+        if (!confirm(`Er du sikker på at du vil slette bruker "${username}"?`)) return;
         try {
             await deleteRequest(`/admin/users/${userId}`);
-            toast.success(`Benutzer "${username}" gelöscht.`);
+            toast.success(`Bruker "${username}" slettet.`);
             loadUsers();
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Löschen.');
+            toast.error(error.message || 'Feil ved sletting.');
         }
     };
 
@@ -236,26 +236,26 @@ export const Admin = () => {
         const newRole = currentRole === 'admin' ? 'teacher' : 'admin';
         try {
             await putRequest(`/admin/users/${userId}/role`, {role: newRole});
-            toast.success('Rolle aktualisiert.');
+            toast.success('Rolle oppdatert.');
             loadUsers();
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Aktualisieren.');
+            toast.error(error.message || 'Feil ved oppdatering.');
         }
     };
 
     const resetPassword = async () => {
         if (!newPasswordValue || newPasswordValue.length < 6) {
-            toast.error('Passwort muss mindestens 6 Zeichen lang sein.');
+            toast.error('Passordet må være minst 6 tegn.');
             return;
         }
         try {
             await putRequest(`/admin/users/${passwordResetUserId}/password`, {password: newPasswordValue});
-            toast.success('Passwort zurückgesetzt.');
+            toast.success('Passord tilbakestilt.');
             setShowPasswordDialog(false);
             setPasswordResetUserId(null);
             setNewPasswordValue('');
         } catch (error) {
-            toast.error(error.message || 'Fehler beim Zurücksetzen.');
+            toast.error(error.message || 'Feil ved tilbakestilling.');
         }
     };
 
@@ -275,43 +275,43 @@ export const Admin = () => {
                         <FontAwesomeIcon icon={faShieldAlt}/>
                         {user?.username}
                     </span>
-                    <Button text="Abmelden" icon={faRightFromBracket} type="secondary compact" onClick={handleLogout}/>
+                    <Button text="Logg ut" icon={faRightFromBracket} type="secondary compact" onClick={handleLogout}/>
                 </div>
             </motion.div>
 
             <motion.div className="admin-content" initial={{opacity: 0, y: 20}} animate={{opacity: 1, y: 0}} transition={{delay: 0.1}}>
                 <div className="admin-sidebar">
                     <button className={`sidebar-item ${activeTab === 'ai' ? 'active' : ''}`} onClick={() => setActiveTab('ai')}>
-                        <FontAwesomeIcon icon={faRobot}/> KI-Konfiguration
+                        <FontAwesomeIcon icon={faRobot}/> KI-konfigurasjon
                     </button>
                     <button className={`sidebar-item ${activeTab === 'media' ? 'active' : ''}`} onClick={() => setActiveTab('media')}>
-                        <FontAwesomeIcon icon={faImage}/> Medien
+                        <FontAwesomeIcon icon={faImage}/> Medier
                     </button>
                     <button className={`sidebar-item ${activeTab === 'branding' ? 'active' : ''}`} onClick={() => setActiveTab('branding')}>
-                        <FontAwesomeIcon icon={faPalette}/> Branding
+                        <FontAwesomeIcon icon={faPalette}/> Profil
                     </button>
                     <button className={`sidebar-item ${activeTab === 'users' ? 'active' : ''}`} onClick={() => setActiveTab('users')}>
-                        <FontAwesomeIcon icon={faUsers}/> Benutzerverwaltung
+                        <FontAwesomeIcon icon={faUsers}/> Brukeradministrasjon
                     </button>
                 </div>
 
                 <div className="admin-panel">
                     {activeTab === 'ai' && (
                         <motion.div className="settings-section" initial={{opacity: 0}} animate={{opacity: 1}}>
-                            <h2><FontAwesomeIcon icon={faRobot}/> KI-Konfiguration</h2>
-                            <p className="section-description">Konfiguriere den KI-Anbieter für die automatische Quiz-Generierung.</p>
+                            <h2><FontAwesomeIcon icon={faRobot}/> KI-konfigurasjon</h2>
+                            <p className="section-description">Konfigurer KI-leverandøren for automatisk quiz-generering.</p>
 
                             <div className="settings-form">
                                 <div className="form-group">
-                                    <label>Anbieter</label>
-                                    <SelectBox value={aiProvider} onChange={setAiProvider} options={AI_PROVIDERS} placeholder="Anbieter wählen..."/>
+                                    <label>Leverandør</label>
+                                    <SelectBox value={aiProvider} onChange={setAiProvider} options={AI_PROVIDERS} placeholder="Velg leverandør..."/>
                                 </div>
 
                                 {aiProvider && (
                                     <>
                                         {aiProvider !== 'ollama' && (
                                             <div className="form-group">
-                                                <label>API-Schlüssel</label>
+                                                <label>API-nøkkel</label>
                                                 <Input placeholder="sk-..." value={aiApiKey} onChange={(e) => setAiApiKey(e.target.value)}/>
                                             </div>
                                         )}
@@ -321,7 +321,7 @@ export const Admin = () => {
                                                 value={aiModel}
                                                 onChange={setAiModel}
                                                 options={aiModels}
-                                                placeholder={modelsLoading ? 'Modelle werden geladen...' : 'Modell wählen...'}
+                                                placeholder={modelsLoading ? 'Laster modeller...' : 'Velg modell...'}
                                                 disabled={modelsLoading}
                                             />
                                         </div>
@@ -334,37 +334,37 @@ export const Admin = () => {
                                     </>
                                 )}
 
-                                <Button text="Speichern" type="green compact" onClick={saveAiSettings}/>
+                                <Button text="Lagre" type="green compact" onClick={saveAiSettings}/>
                             </div>
                         </motion.div>
                     )}
 
                     {activeTab === 'media' && (
                         <motion.div className="settings-section" initial={{opacity: 0}} animate={{opacity: 1}}>
-                            <h2><FontAwesomeIcon icon={faImage}/> Medien</h2>
-                            <p className="section-description">Konfiguriere API-Schlüssel für die Bildersuche im Quiz-Editor. Beide Dienste sind kostenlos.</p>
+                            <h2><FontAwesomeIcon icon={faImage}/> Medier</h2>
+                            <p className="section-description">Konfigurer API-nøkler for bildesøk i quiz-editoren. Begge tjenestene er gratis.</p>
 
                             <div className="settings-form">
                                 <div className="form-group">
                                     <label>Unsplash Access Key</label>
-                                    <span className="form-hint">Erstelle eine App auf <a href="https://unsplash.com/oauth/applications/new" target="_blank" rel="noopener noreferrer">unsplash.com/developers</a> und kopiere den "Access Key".</span>
-                                    <Input placeholder="z.B. ab12cd34ef56gh78ij90..." value={unsplashAccessKey} onChange={(e) => setUnsplashAccessKey(e.target.value)}/>
+                                    <span className="form-hint">Opprett en app på <a href="https://unsplash.com/oauth/applications/new" target="_blank" rel="noopener noreferrer">unsplash.com/developers</a> og kopier "Access Key".</span>
+                                    <Input placeholder="f.eks. ab12cd34ef56gh78ij90..." value={unsplashAccessKey} onChange={(e) => setUnsplashAccessKey(e.target.value)}/>
                                 </div>
                                 <div className="form-group">
                                     <label>Giphy API Key</label>
-                                    <span className="form-hint">Erstelle eine App auf <a href="https://developers.giphy.com/dashboard/?create=true" target="_blank" rel="noopener noreferrer">developers.giphy.com</a> und kopiere den "API Key".</span>
-                                    <Input placeholder="z.B. aBcDeFgHiJkLmNoPqRsT..." value={giphyApiKey} onChange={(e) => setGiphyApiKey(e.target.value)}/>
+                                    <span className="form-hint">Opprett en app på <a href="https://developers.giphy.com/dashboard/?create=true" target="_blank" rel="noopener noreferrer">developers.giphy.com</a> og kopier "API Key".</span>
+                                    <Input placeholder="f.eks. aBcDeFgHiJkLmNoPqRsT..." value={giphyApiKey} onChange={(e) => setGiphyApiKey(e.target.value)}/>
                                 </div>
 
-                                <Button text="Speichern" type="green compact" onClick={saveMediaSettings}/>
+                                <Button text="Lagre" type="green compact" onClick={saveMediaSettings}/>
                             </div>
                         </motion.div>
                     )}
 
                     {activeTab === 'branding' && (
                         <motion.div className="settings-section" initial={{opacity: 0}} animate={{opacity: 1}}>
-                            <h2><FontAwesomeIcon icon={faPalette}/> Branding</h2>
-                            <p className="section-description">Passe das Erscheinungsbild deiner Quizzle-Instanz an.</p>
+                            <h2><FontAwesomeIcon icon={faPalette}/> Profil</h2>
+                            <p className="section-description">Tilpass utseendet på din Quizzle-instans.</p>
 
                             <div className="settings-form">
                                 <div className="form-group">
@@ -373,11 +373,11 @@ export const Admin = () => {
                                         <img src={logoPreview || logoImg} alt="Logo" className="image-preview logo-preview"/>
                                         <div className="image-upload-actions">
                                             <label className="upload-btn">
-                                                <FontAwesomeIcon icon={faUpload}/> Bild wählen
+                                                <FontAwesomeIcon icon={faUpload}/> Velg bilde
                                                 <input type="file" accept="image/*" hidden onChange={(e) => handleImageSelect('logo', e)}/>
                                             </label>
-                                            {logoPreview && <Button text="Hochladen" type="green compact" onClick={() => uploadImage('logo')}/>}
-                                            {!logoPreview && <button className="reset-btn" onClick={() => resetImage('logo')}><FontAwesomeIcon icon={faRotateLeft}/> Zurücksetzen</button>}
+                                            {logoPreview && <Button text="Last opp" type="green compact" onClick={() => uploadImage('logo')}/>}
+                                            {!logoPreview && <button className="reset-btn" onClick={() => resetImage('logo')}><FontAwesomeIcon icon={faRotateLeft}/> Tilbakestill</button>}
                                         </div>
                                     </div>
                                 </div>
@@ -387,35 +387,35 @@ export const Admin = () => {
                                         <img src={titlePreview || titleImg} alt="Banner" className="image-preview title-preview"/>
                                         <div className="image-upload-actions">
                                             <label className="upload-btn">
-                                                <FontAwesomeIcon icon={faUpload}/> Bild wählen
+                                                <FontAwesomeIcon icon={faUpload}/> Velg bilde
                                                 <input type="file" accept="image/*" hidden onChange={(e) => handleImageSelect('title', e)}/>
                                             </label>
-                                            {titlePreview && <Button text="Hochladen" type="green compact" onClick={() => uploadImage('title')}/>}
-                                            {!titlePreview && <button className="reset-btn" onClick={() => resetImage('title')}><FontAwesomeIcon icon={faRotateLeft}/> Zurücksetzen</button>}
+                                            {titlePreview && <Button text="Last opp" type="green compact" onClick={() => uploadImage('title')}/>}
+                                            {!titlePreview && <button className="reset-btn" onClick={() => resetImage('title')}><FontAwesomeIcon icon={faRotateLeft}/> Tilbakestill</button>}
                                         </div>
                                     </div>
                                 </div>
                                 <div className="form-group">
-                                    <label>Name</label>
+                                    <label>Navn</label>
                                     <Input placeholder="Quizzle" value={brandName} onChange={(e) => setBrandName(e.target.value)}/>
                                 </div>
                                 <div className="form-group">
-                                    <label>Primärfarbe</label>
+                                    <label>Primærfarge</label>
                                     <div className="color-input-row">
                                         <input type="color" value={brandColor || '#6547EE'} onChange={(e) => setBrandColor(e.target.value)} className="color-picker"/>
                                         <Input placeholder="#6547EE" value={brandColor} onChange={(e) => setBrandColor(e.target.value)}/>
                                     </div>
                                 </div>
                                 <div className="form-group">
-                                    <label>Impressum-URL</label>
+                                    <label>Imprint-URL</label>
                                     <Input placeholder="https://..." value={brandImprint} onChange={(e) => setBrandImprint(e.target.value)}/>
                                 </div>
                                 <div className="form-group">
-                                    <label>Datenschutz-URL</label>
+                                    <label>Personvern-URL</label>
                                     <Input placeholder="https://..." value={brandPrivacy} onChange={(e) => setBrandPrivacy(e.target.value)}/>
                                 </div>
 
-                                <Button text="Speichern" type="green compact" onClick={saveBrandingSettings}/>
+                                <Button text="Lagre" type="green compact" onClick={saveBrandingSettings}/>
                             </div>
                         </motion.div>
                     )}
@@ -424,10 +424,10 @@ export const Admin = () => {
                         <motion.div className="settings-section" initial={{opacity: 0}} animate={{opacity: 1}}>
                             <div className="section-header-row">
                                 <div>
-                                    <h2><FontAwesomeIcon icon={faUsers}/> Benutzerverwaltung</h2>
-                                    <p className="section-description">Verwalte Benutzerkonten und Berechtigungen.</p>
+                                    <h2><FontAwesomeIcon icon={faUsers}/> Brukeradministrasjon</h2>
+                                    <p className="section-description">Administrer brukerkontoer og tillatelser.</p>
                                 </div>
-                                <Button text="Neuer Benutzer" icon={faPlus} type="primary compact" onClick={() => setShowNewUserDialog(true)}/>
+                                <Button text="Ny bruker" icon={faPlus} type="primary compact" onClick={() => setShowNewUserDialog(true)}/>
                             </div>
 
                             <div className="user-list">
@@ -437,24 +437,24 @@ export const Admin = () => {
                                             <FontAwesomeIcon icon={u.role === 'admin' ? faShieldAlt : faChalkboardTeacher} className={`role-icon ${u.role}`}/>
                                             <div>
                                                 <span className="user-name">{u.username}</span>
-                                                <span className="user-role">{u.role === 'admin' ? 'Administrator' : 'Lehrkraft'}</span>
+                                                <span className="user-role">{u.role === 'admin' ? 'Administrator' : 'Lærer'}</span>
                                             </div>
                                         </div>
                                         <div className="user-actions">
                                             {u.id !== user?.id && (
                                                 <>
-                                                    <button className="icon-btn" title="Rolle wechseln" onClick={() => toggleRole(u.id, u.role)}>
+                                                    <button className="icon-btn" title="Bytt rolle" onClick={() => toggleRole(u.id, u.role)}>
                                                         <FontAwesomeIcon icon={u.role === 'admin' ? faChalkboardTeacher : faShieldAlt}/>
                                                     </button>
-                                                    <button className="icon-btn" title="Passwort zurücksetzen" onClick={() => {setPasswordResetUserId(u.id); setShowPasswordDialog(true);}}>
+                                                    <button className="icon-btn" title="Tilbakestill passord" onClick={() => {setPasswordResetUserId(u.id); setShowPasswordDialog(true);}}>
                                                         <FontAwesomeIcon icon={faKey}/>
                                                     </button>
-                                                    <button className="icon-btn danger" title="Löschen" onClick={() => deleteUserHandler(u.id, u.username)}>
+                                                    <button className="icon-btn danger" title="Slett" onClick={() => deleteUserHandler(u.id, u.username)}>
                                                         <FontAwesomeIcon icon={faTrash}/>
                                                     </button>
                                                 </>
                                             )}
-                                            {u.id === user?.id && <span className="you-badge">Du</span>}
+                                            {u.id === user?.id && <span className="you-badge">Deg</span>}
                                         </div>
                                     </div>
                                 ))}
@@ -468,18 +468,18 @@ export const Admin = () => {
                 isOpen={showNewUserDialog}
                 onClose={() => {setShowNewUserDialog(false); setNewUserError('');}}
                 onConfirm={createUser}
-                title="Neuen Benutzer erstellen"
-                confirmText="Erstellen"
-                cancelText="Abbrechen"
+                title="Opprett ny bruker"
+                confirmText="Opprett"
+                cancelText="Avbryt"
             >
                 <div className="new-user-form">
-                    <Input placeholder="Benutzername" value={newUsername} onChange={(e) => {setNewUsername(e.target.value); setNewUserError('');}}/>
-                    <Input type="password" placeholder="Passwort" value={newPassword} onChange={(e) => {setNewPassword(e.target.value); setNewUserError('');}}/>
+                    <Input placeholder="Brukernavn" value={newUsername} onChange={(e) => {setNewUsername(e.target.value); setNewUserError('');}}/>
+                    <Input type="password" placeholder="Passord" value={newPassword} onChange={(e) => {setNewPassword(e.target.value); setNewUserError('');}}/>
                     <SelectBox
                         value={newRole}
                         onChange={setNewRole}
                         options={[
-                            {value: 'teacher', label: 'Lehrkraft', icon: faChalkboardTeacher},
+                            {value: 'teacher', label: 'Lærer', icon: faChalkboardTeacher},
                             {value: 'admin', label: 'Administrator', icon: faShieldAlt}
                         ]}
                     />
@@ -491,12 +491,12 @@ export const Admin = () => {
                 isOpen={showPasswordDialog}
                 onClose={() => {setShowPasswordDialog(false); setNewPasswordValue('');}}
                 onConfirm={resetPassword}
-                title="Passwort zurücksetzen"
-                confirmText="Zurücksetzen"
-                cancelText="Abbrechen"
+                title="Tilbakestill passord"
+                confirmText="Tilbakestill"
+                cancelText="Avbryt"
             >
                 <div className="new-user-form">
-                    <Input type="password" placeholder="Neues Passwort (min. 6 Zeichen)" value={newPasswordValue} onChange={(e) => setNewPasswordValue(e.target.value)}/>
+                    <Input type="password" placeholder="Nytt passord (min. 6 tegn)" value={newPasswordValue} onChange={(e) => setNewPasswordValue(e.target.value)}/>
                 </div>
             </Dialog>
         </div>

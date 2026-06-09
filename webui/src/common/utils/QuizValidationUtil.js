@@ -5,8 +5,8 @@ export class QuizValidationUtil {
 
     static validateQuiz(questions, title) {
         if (!title || title.trim() === "") return { isValid: false, error: "Quiz-Titel darf nicht leer sein." };
-        if (questions.length === 0) return { isValid: false, error: "Es muss mindestens eine Frage vorhanden sein." };
-        if (questions.length > this.LIMITS.MAX_QUESTIONS) return { isValid: false, error: `Quiz darf maximal ${this.LIMITS.MAX_QUESTIONS} Fragen enthalten.` };
+        if (questions.length === 0) return { isValid: false, error: "Det må finnes minst ett spørsmål." };
+        if (questions.length > this.LIMITS.MAX_QUESTIONS) return { isValid: false, error: `Quiz kan ha maksimalt ${this.LIMITS.MAX_QUESTIONS} spørsmål.` };
 
         for (const question of questions) {
             const questionValidation = this.validateQuestion(question);
@@ -16,8 +16,8 @@ export class QuizValidationUtil {
     }
 
     static validateQuestion(question) {
-        if (!question.title || question.title.trim() === "") return { isValid: false, error: "Fragen dürfen nicht leer sein." };
-        if (question.title.trim().length > this.LIMITS.MAX_QUESTION_LENGTH) return { isValid: false, error: `Fragen dürfen maximal ${this.LIMITS.MAX_QUESTION_LENGTH} Zeichen lang sein.` };
+        if (!question.title || question.title.trim() === "") return { isValid: false, error: "Spørsmål kan ikke være tomme." };
+        if (question.title.trim().length > this.LIMITS.MAX_QUESTION_LENGTH) return { isValid: false, error: `Spørsmål kan ha maksimalt ${this.LIMITS.MAX_QUESTION_LENGTH} tegn.` };
         const questionType = question.type || QUESTION_TYPES.MULTIPLE_CHOICE;
         return this.validateAnswers(question.answers || [], questionType);
     }
@@ -40,34 +40,34 @@ export class QuizValidationUtil {
     }
 
     static validateTextAnswers(answers) {
-        if (answers.some(a => !a.content || a.content.trim() === "")) return { isValid: false, error: "Text-Antworten dürfen nicht leer sein." };
+        if (answers.some(a => !a.content || a.content.trim() === "")) return { isValid: false, error: "Tekstsvar kan ikke være tomme." };
         return { isValid: true };
     }
 
     static validateTrueFalseAnswers(answers) {
-        if (answers.length !== 2) return { isValid: false, error: "Wahr/Falsch-Fragen müssen genau zwei Antworten haben." };
-        if (!answers.some(a => a.is_correct)) return { isValid: false, error: "Wahr/Falsch-Fragen müssen mindestens eine richtige Antwort haben." };
+        if (answers.length !== 2) return { isValid: false, error: "Sant/Usant-spørsmål må ha nøyaktig to svar." };
+        if (!answers.some(a => a.is_correct)) return { isValid: false, error: "Sant/Usant-spørsmål må ha minst ett riktig svar." };
         return { isValid: true };
     }
 
     static validateMultipleChoiceAnswers(answers) {
-        if (answers.filter(a => a.is_correct).length === 0) return { isValid: false, error: "Jede Multiple-Choice-Frage muss mindestens eine richtige Antwort haben." };
-        if (answers.some(a => (!a.content || a.content.trim() === "") && a.imageId === undefined)) return { isValid: false, error: "Multiple-Choice-Antworten dürfen nicht leer sein." };
-        if (answers.some(a => a.content?.trim().length > this.LIMITS.MAX_ANSWER_LENGTH && a.type === QUESTION_TYPES.TEXT)) return { isValid: false, error: `Multiple-Choice-Antworten dürfen maximal ${this.LIMITS.MAX_ANSWER_LENGTH} Zeichen lang sein.` };
+        if (answers.filter(a => a.is_correct).length === 0) return { isValid: false, error: "Hvert flervalgsspørsmål må ha minst ett riktig svar." };
+        if (answers.some(a => (!a.content || a.content.trim() === "") && a.imageId === undefined)) return { isValid: false, error: "Flervalgssvar kan ikke være tomme." };
+        if (answers.some(a => a.content?.trim().length > this.LIMITS.MAX_ANSWER_LENGTH && a.type === QUESTION_TYPES.TEXT)) return { isValid: false, error: `Flervalgssvar kan ha maksimalt ${this.LIMITS.MAX_ANSWER_LENGTH} tegn.` };
         return { isValid: true };
     }
 
     static validateSequenceAnswers(answers) {
-        if (answers.some(a => !a.content || a.content.trim() === "")) return { isValid: false, error: "Reihenfolge-Antworten dürfen nicht leer sein." };
-        if (answers.some(a => a.content?.trim().length > this.LIMITS.MAX_ANSWER_LENGTH)) return { isValid: false, error: `Reihenfolge-Antworten dürfen maximal ${this.LIMITS.MAX_ANSWER_LENGTH} Zeichen lang sein.` };
+        if (answers.some(a => !a.content || a.content.trim() === "")) return { isValid: false, error: "Rekkefølgesvar kan ikke være tomme." };
+        if (answers.some(a => a.content?.trim().length > this.LIMITS.MAX_ANSWER_LENGTH)) return { isValid: false, error: `Rekkefølgesvar kan ha maksimalt ${this.LIMITS.MAX_ANSWER_LENGTH} tegn.` };
         return { isValid: true };
     }
 
     static validateSliderAnswers(answers) {
-        if (!answers || answers.length !== 1) return { isValid: false, error: "Schieberegler-Fragen müssen genau eine Antwort-Konfiguration haben." };
+        if (!answers || answers.length !== 1) return { isValid: false, error: "Glidebrytersspørsmål må ha nøyaktig én svarkonfigurasjon." };
         const config = answers[0];
-        if (config.correctValue === undefined || config.correctValue === null) return { isValid: false, error: "Schieberegler-Fragen müssen einen korrekten Wert haben." };
-        if (config.min === undefined || config.max === undefined) return { isValid: false, error: "Schieberegler-Fragen müssen einen Min- und Max-Wert haben." };
+        if (config.correctValue === undefined || config.correctValue === null) return { isValid: false, error: "Glidebrytersspørsmål må ha en korrekt verdi." };
+        if (config.min === undefined || config.max === undefined) return { isValid: false, error: "Glidebrytersspørsmål må ha en min- og maks-verdi." };
         if (config.min >= config.max) return { isValid: false, error: "Der Minimalwert muss kleiner als der Maximalwert sein." };
         if (config.correctValue < config.min || config.correctValue > config.max) return { isValid: false, error: "Der korrekte Wert muss zwischen Min und Max liegen." };
         if (config.step !== undefined && config.step <= 0) return { isValid: false, error: "Der Schrittwert muss größer als 0 sein." };
@@ -76,8 +76,8 @@ export class QuizValidationUtil {
 
     static getMinAnswersErrorMessage(questionType, minAnswers) {
         switch (questionType) {
-            case QUESTION_TYPES.TEXT: return "Text-Fragen müssen mindestens eine akzeptierte Antwort haben.";
-            case QUESTION_TYPES.TRUE_FALSE: return "Wahr/Falsch-Fragen müssen genau zwei Antworten haben.";
+            case QUESTION_TYPES.TEXT: return "Tekstspørsmål må ha minst ett akseptert svar.";
+            case QUESTION_TYPES.TRUE_FALSE: return "Sant/Usant-spørsmål må ha nøyaktig to svar.";
             case QUESTION_TYPES.SEQUENCE: return "Reihenfolge-Fragen müssen mindestens zwei Antworten haben.";
             case QUESTION_TYPES.SLIDER: return "Schieberegler-Fragen müssen eine Konfiguration haben.";
             case QUESTION_TYPES.MULTIPLE_CHOICE:
@@ -88,7 +88,7 @@ export class QuizValidationUtil {
     static getMaxAnswersErrorMessage(questionType, maxAnswers) {
         switch (questionType) {
             case QUESTION_TYPES.TEXT: return `Text-Fragen dürfen maximal ${maxAnswers} akzeptierte Antworten haben.`;
-            case QUESTION_TYPES.TRUE_FALSE: return "Wahr/Falsch-Fragen müssen genau zwei Antworten haben.";
+            case QUESTION_TYPES.TRUE_FALSE: return "Sant/Usant-spørsmål må ha nøyaktig to svar.";
             case QUESTION_TYPES.SEQUENCE: return `Reihenfolge-Fragen dürfen maximal ${maxAnswers} Antworten haben.`;
             case QUESTION_TYPES.SLIDER: return "Schieberegler-Fragen dürfen nur eine Konfiguration haben.";
             case QUESTION_TYPES.MULTIPLE_CHOICE:

@@ -1,33 +1,35 @@
 <div align="center">
   <img src="landing/public/quizzle-title.png" alt="Quizzle Logo" width="400"/>
   
-  **Eine kostenlose Open-Source-Quizplattform für Schulen**
+  **En gratis, åpen kildekode-quizplattform for skoler**
   
-  *Self-hosted • Datenschutz-konform • Keine monatlichen Kosten*
+  *Self-hosted • Personvernvennlig • Ingen månedlige kostnader*
   
   [![GitHub stars](https://img.shields.io/github/stars/gnmyt/Quizzle?style=for-the-badge)](https://github.com/gnmyt/Quizzle/stargazers)
   [![GitHub license](https://img.shields.io/github/license/gnmyt/Quizzle?style=for-the-badge)](https://github.com/gnmyt/Quizzle/blob/main/LICENSE)
   [![Docker Pulls](https://img.shields.io/docker/pulls/germannewsmaker/quizzle?style=for-the-badge)](https://hub.docker.com/r/germannewsmaker/quizzle)
   
+  > *Dette er en norsk oversettelse av den originale README-en.*
+  
 </div>
 
 ---
 
-## Was ist Quizzle?
+## Hva er Quizzle?
 
-Quizzle ist eine self-hosted Quizplattform für Unterricht und Lernen.
-Ihr könnt Live-Quizze im Klassenraum durchführen oder Übungsquizze zur Vorbereitung bereitstellen.
+Quizzle er en self-hosted quizplattform for undervisning og læring.
+Du kan kjøre live-quizer i klasserommet eller tilgjengeliggjøre øvingsquizer for forberedelse.
 
-- **Live-Quizze** - Schüler treten per QR-Code bei, ohne Konto
-- **Übungsquizze** - Für die selbstständige Vorbereitung
-- **Self-hosted** - Läuft auf eurem Server, die Daten bleiben bei euch
-- **Kostenlos** - Open Source ohne Abo-Modell
-- **Mobil nutzbar** - Funktioniert auf Smartphone, Tablet und Desktop
+- **Live-quizer** - Elever blir med via QR-kode, uten konto
+- **Øvingsquizer** - For selvstendig forberedelse
+- **Self-hosted** - Kjører på din egen server, dataene forblir hos deg
+- **Gratis** - Åpen kildekode uten abonnementsmodell
+- **Mobilvenlig** - Fungerer på smarttelefon, nettbrett og desktop
 
-## Schnellstart mit Docker
+## Hurtigstart med Docker
 
 ```bash
-# docker-compose.yml anlegen
+# Opprett docker-compose.yml
 version: '3.8'
 services:
   quizzle:
@@ -37,39 +39,38 @@ services:
     volumes:
       - ./data:/quizzle/data
     environment:
-      - TZ=Europe/Berlin
+      - TZ=Europe/Oslo
     restart: unless-stopped
 
-# starten
+# Start
 docker-compose up -d
 ```
 
-## Entwicklung
+## Utvikling
 
 ```bash
-# Repository klonen
+# Klon repositoriet
 git clone https://github.com/gnmyt/Quizzle.git
 cd Quizzle
 
-# Backend starten
+# Start backend
 yarn install
 yarn run dev
 
-# Frontend (neues Terminal)
+# Frontend (nytt terminalvindu)
 cd webui
 yarn install  
 yarn run dev
 ```
 
-## Beitragen
+## Bidra
 
-Contributions sind willkommen!
+Bidrag er velkomne!
 
-- **Fehler melden** - [Issue erstellen](https://github.com/gnmyt/Quizzle/issues)
-- **Features vorschlagen** - Ideen einreichen
-- **Code beitragen** - Pull Request öffnen
+- **Rapporter feil** - [Opprett en issue](https://github.com/gnmyt/Quizzle/issues)
+- **Foreslå funksjoner** - Send inn ideer
+- **Bidra med kode** - Åpne en pull request
 
-## Lizenz
+## Lisens
 
-Dieses Projekt steht unter der [MIT Lizenz](LICENSE).
-
+Dette prosjektet er lisensiert under [MIT-lisensen](LICENSE).

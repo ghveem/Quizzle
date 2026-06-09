@@ -10,16 +10,16 @@ const AnalyticsTabs = ({ analyticsData, quizData, isLiveQuiz = false }) => {
     const [activeTab, setActiveTab] = useState('overview');
 
     const tabs = [
-        {id: 'overview', title: 'Übersicht', icon: faChartPie, component: ClassOverview},
-        {id: 'students', title: 'Schüler', icon: faUsers, component: StudentAnalytics},
-        {id: 'questions', title: 'Fragen', icon: faQuestionCircle, component: QuestionAnalytics}
+        {id: 'overview', title: 'Oversikt', icon: faChartPie, component: ClassOverview},
+        {id: 'students', title: 'Elever', icon: faUsers, component: StudentAnalytics},
+        {id: 'questions', title: 'Spørsmål', icon: faQuestionCircle, component: QuestionAnalytics}
     ];
 
     const ActiveComponent = tabs.find(tab => tab.id === activeTab)?.component;
 
     return (
         <div className="analytics-tabs">
-            <div className="tab-navigation" role="tablist" aria-label="Analytics Tabs">
+            <div className="tab-navigation" role="tablist" aria-label="Analysetabs">
                 {tabs.map(tab => (
                     <button
                         key={tab.id}

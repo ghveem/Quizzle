@@ -90,13 +90,13 @@ export const Home = () => {
                         setCode(code.toUpperCase());
                         setIsPracticeMode(true);
                     } else {
-                        showError(data.message || "Übungsquiz nicht gefunden");
+                        showError(data.message || "Øvingsquiz ikke funnet");
                     }
                 })
                 .catch(error => {
                     setLoading(false);
                     console.error('Error checking practice quiz:', error);
-                    showError("Fehler beim Überprüfen des Übungsquiz");
+                    showError("Feil ved kontroll av øvingsquiz");
                 });
             return;
         }
@@ -108,14 +108,14 @@ export const Home = () => {
                         setCode(parseInt(code));
                         setIsPracticeMode(false);
                     } else {
-                        showError(response?.error || "Raum nicht gefunden");
+                        showError(response?.error || "Rom ikke funnet");
                     }
                 });
             }).catch(() => {
-                showError("Verbindungsfehler");
+                showError("Tilkoblingsfeil");
             });
         } else {
-            showError("Ungültiger Code");
+            showError("Ugyldig kode");
         }
     }
 
@@ -145,7 +145,7 @@ export const Home = () => {
                     })
                     .catch((error) => {
                         setLoading(false);
-                        toast.error(error.message || "Fehler beim Beitreten");
+                        toast.error(error.message || "Feil ved tilkobling");
                         reject(error);
                     });
             }
@@ -202,8 +202,8 @@ export const Home = () => {
     return (
         <div className="home-page">
             <motion.div className="legal-area" initial={{opacity: 0, y: 50}} animate={{opacity: 1, y: 0}}>
-                <a href={imprint} target="_blank" rel="noreferrer">Impressum</a>
-                <a href={privacy} target="_blank" rel="noreferrer">Datenschutz</a>
+                <a href={imprint} target="_blank" rel="noreferrer">Juridisk informasjon</a>
+                <a href={privacy} target="_blank" rel="noreferrer">Personvern</a>
                 <a href="/credits" onClick={(e) => { e.preventDefault(); navigate('/credits'); }}>Credits</a>
                 {version && <span className="version">v{version}</span>}
             </motion.div>
@@ -229,7 +229,7 @@ export const Home = () => {
                                 <hr/>
                             </div>
                             <Button
-                                text="Ergebnisse einsehen"
+                                text="Se resultater"
                                 icon={faChartBar}
                                 onClick={() => setShowResultsDialog(true)}
                                 variant="secondary"
@@ -239,13 +239,13 @@ export const Home = () => {
                     )}
                 </div>
                 <div className={`action-area ${code !== null ? 'disabled' : ''}`}>
-                    <Button text="Quiz erstellen" icon={faSwatchbook} padding={"0.8rem 2.5rem"}
+                    <Button text="Lag quiz" icon={faSwatchbook} padding={"0.8rem 2.5rem"}
                             disabled={code !== null}
                             onClick={() => {
                                 setCirclePosition("-30rem 0 0 -30rem");
                                 setTimeout(() => navigate("/create"), 500);
                             }}/>
-                    <Button text="Raum hosten" icon={faShareFromSquare} padding={"0.8rem 2.5rem"}
+                    <Button text="Vert for rom" icon={faShareFromSquare} padding={"0.8rem 2.5rem"}
                             disabled={code !== null}
                             onClick={() => {
                                 setCirclePosition("-30rem 0 0 -30rem");
@@ -260,16 +260,16 @@ export const Home = () => {
                                 }}/>
                     )}
                     {!isAuthenticated && (
-                        <Button text="Anmelden" icon={faRightToBracket} padding={"0.8rem 2.5rem"} type="secondary"
+                        <Button text="Logg inn" icon={faRightToBracket} padding={"0.8rem 2.5rem"} type="secondary"
                                 disabled={code !== null}
                                 onClick={() => requireAuth(() => {})}/>
                     )}
                     {isAuthenticated && (
-                        <Button text="Abmelden" icon={faRightFromBracket} padding={"0.8rem 2.5rem"} type="secondary"
+                        <Button text="Logg ut" icon={faRightFromBracket} padding={"0.8rem 2.5rem"} type="secondary"
                                 disabled={code !== null}
                                 onClick={() => {
                                     logout();
-                                    toast.success("Abgemeldet.");
+                                    toast.success("Logget ut.");
                                 }}/>
                     )}
                 </div>
